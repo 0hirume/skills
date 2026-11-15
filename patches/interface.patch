@@ -1,5 +1,5 @@
 diff --git a/src/ui-ux-pro-max/templates/base/quick-reference.md b/src/ui-ux-pro-max/templates/base/quick-reference.md
-index 992ad8c792541a9a91cb7731fc8708fc6e87eb50..ad4209c2f40ee0bb17306cbcfc97852c736a3960 100644
+index bc219a7b3fae7c3fd7cd1f002dfc65eb11c58243..2832088553b66b3a9e19bf674f47703742e2ba2b 100644
 --- a/src/ui-ux-pro-max/templates/base/quick-reference.md
 +++ b/src/ui-ux-pro-max/templates/base/quick-reference.md
 @@ -1,3 +1,5 @@
@@ -100,7 +100,7 @@ index 992ad8c792541a9a91cb7731fc8708fc6e87eb50..ad4209c2f40ee0bb17306cbcfc97852c
  
  ## Quick Reference
  
-@@ -308,6 +367,8 @@
+@@ -309,6 +368,8 @@
  
  ## How to Use
  
