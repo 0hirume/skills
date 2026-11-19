@@ -1,5 +1,5 @@
 diff --git a/src/ui-ux-pro-max/templates/base/quick-reference.md b/src/ui-ux-pro-max/templates/base/quick-reference.md
-index bc219a7b3fae7c3fd7cd1f002dfc65eb11c58243..2832088553b66b3a9e19bf674f47703742e2ba2b 100644
+index deec912a9277e8b7ec4ecb6eea48901f238a840e..bc05b0447f60a0324c5d53b8f8b7ef19caeb0e8a 100644
 --- a/src/ui-ux-pro-max/templates/base/quick-reference.md
 +++ b/src/ui-ux-pro-max/templates/base/quick-reference.md
 @@ -1,3 +1,5 @@
@@ -100,7 +100,7 @@ index bc219a7b3fae7c3fd7cd1f002dfc65eb11c58243..2832088553b66b3a9e19bf674f477037
  
  ## Quick Reference
  
-@@ -309,6 +368,8 @@
+@@ -318,6 +377,8 @@
  
  ## How to Use
  
@@ -111,10 +111,10 @@ index bc219a7b3fae7c3fd7cd1f002dfc65eb11c58243..2832088553b66b3a9e19bf674f477037
 +
 +Source: [upstream quick reference](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/templates/base/quick-reference.md).
 diff --git a/src/ui-ux-pro-max/templates/base/skill-content.md b/src/ui-ux-pro-max/templates/base/skill-content.md
-index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032f1234d14 100644
+index 9ee665ebea8cd73175e338dc75a1b4229a4bb906..27bda682f6b7157d941e5917f074c032f1234d14 100644
 --- a/src/ui-ux-pro-max/templates/base/skill-content.md
 +++ b/src/ui-ux-pro-max/templates/base/skill-content.md
-@@ -1,384 +1,163 @@
+@@ -1,414 +1,163 @@
 -# {{TITLE}}
 +# Application rules
  
@@ -235,7 +235,33 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
 -This also creates:
 -- `design-system/<project-slug>/pages/dashboard.md` — Page-specific deviations from Master
 -
+-**Preview the generated system as a static page:**
+-
+-```bash
+-python3 {{SCRIPT_PATH}} "<query>" --design-system --persist --preview -p "Project Name" --output-dir "<project-root>"
+-```
+-
+-`--preview` is valid only with `--design-system`. With `--persist` it writes `design-system/<project-slug>/preview.html` next to `MASTER.md`. Without `--persist`, pass `--output-dir` to write `preview.html` there, or omit it to get a temp file whose path is printed. Existing `preview.html` files are skipped unless `--force` is set, same as Master.
+-
 -If Master already exists, a new page file is created without changing Master. Existing Master and page files are skipped by default. Read an existing `MASTER.md` before deciding whether `--force` is justified; without explicit user authorization, keep existing files unchanged.
+-
+-### Step 2b-tokens: Export Design Tokens
+-
+-`--tokens` is valid only with `--design-system`. It prints a machine-readable token document so hex values and font names do not have to be copied by hand:
+-
+-```bash
+-python3 {{SCRIPT_PATH}} "<query>" --design-system --tokens dtcg
+-python3 {{SCRIPT_PATH}} "<query>" --design-system --tokens css
+-```
+-
+-- `dtcg` prints W3C Design Tokens Community Group JSON (`$value` / `$type`, `color`, `font`, and a `semantic` layer such as `color.primary`, `color.on-primary`, `color.background`, `font.heading`).
+-- `css` prints `:root` custom properties using the same names `../design-system/scripts/generate-tokens.cjs` emits (`--color-primary`, `--font-heading`, …).
+-- Dark-mode results emit the resolved dark values and record the mode in `$description`.
+-- With `--persist`, also write `tokens.json` next to `MASTER.md` (and `tokens.css` when `--tokens css`). Existing files follow the same `--force` / skip-if-exists rules. Token files are master-level only; `--page` overrides do not emit page-specific tokens.
+-
+-```bash
+-python3 {{SCRIPT_PATH}} "<query>" --design-system --persist --tokens dtcg -p "Project Name" --output-dir "<project-root>"
+-```
 -
 -**How hierarchical retrieval works:**
 -1. Read `design-system/<project-slug>/MASTER.md`
@@ -371,20 +397,24 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
 -```bash
 -# Get style options for a modern tool product
 -python3 {{SCRIPT_PATH}} "minimalism dark mode" --domain style
-+## Common Rules for Professional UI
- 
+-
 -# Get UX best practices for search interaction and loading
 -python3 {{SCRIPT_PATH}} "search loading animation" --domain ux
 -```
-+These are frequently overlooked issues that make UI look unprofessional:
-+Scope notice: The rules below are for App UI (iOS/Android/React Native/Flutter), not desktop-web interaction patterns.
- 
+-
 -### Step 4: Stack Guidelines
-+### Icons & Visual Elements
++## Common Rules for Professional UI
  
 -```bash
 -python3 {{SCRIPT_PATH}} "streaming suspense" --stack nextjs
 -```
++These are frequently overlooked issues that make UI look unprofessional:
++Scope notice: The rules below are for App UI (iOS/Android/React Native/Flutter), not desktop-web interaction patterns.
+ 
+-**Then:** Synthesize design system + detailed searches and implement the design.
++### Icons & Visual Elements
+ 
+----
 +- Reuse the project's existing icon assets and installed libraries first. When a library choice is authorized, the upstream preference is **Phosphor (`@phosphor-icons/react`)**. The [curated icon catalog](skill://interface/data/icons.csv) contains commonly recommended icons, not the complete set.
 +- If the curated table has no suitable icon, prefer a semantically appropriate icon from Phosphor's complete catalog. Heroicons (`@heroicons/react`) is the alternative when Phosphor has no suitable option; retain a consistent outline/filled style, stroke width, and corner treatment. Adding a library requires explicit approval.
 +
@@ -443,50 +473,50 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
 +  - **Avoid:** Low-contrast icons that carry meaning or state.
 +  - **Why It Matters:** Applies the non-text contrast role instead of a text-size rule.
  
--**Then:** Synthesize design system + detailed searches and implement the design.
+-## Output Formats
 +### Interaction (App)
  
-----
+-The `--design-system` flag supports ASCII, Markdown, JSON, and token export:
 +- **Rule:** Tap feedback
 +  - **Do:** Provide clear pressed feedback (ripple/opacity/elevation) within 80-150ms
 +  - **Don't:** No visual response on tap
  
--## Output Formats
+-```bash
+-# ASCII box (default) - best for terminal display
+-python3 {{SCRIPT_PATH}} "fintech crypto" --design-system
 +- **Rule:** Animation timing
 +  - **Do:** Use shared tokens chosen for distance, complexity, platform, and user context
 +  - **Don't:** One duration/easing copied to every transition
  
--The `--design-system` flag supports two output formats:
+-# Markdown - best for documentation
+-python3 {{SCRIPT_PATH}} "fintech crypto" --design-system -f markdown
 +- **Rule:** Accessibility focus
 +  - **Do:** Ensure screen reader focus order matches visual order and labels are descriptive
 +  - **Don't:** Unlabeled controls or confusing focus traversal
  
--```bash
--# ASCII box (default) - best for terminal display
--python3 {{SCRIPT_PATH}} "fintech crypto" --design-system
+-# Design tokens (requires --design-system)
+-python3 {{SCRIPT_PATH}} "fintech crypto" --design-system --tokens dtcg
+-python3 {{SCRIPT_PATH}} "fintech crypto" --design-system --tokens css
+-```
 +- **Rule:** Disabled state clarity
 +  - **Do:** Use disabled semantics (`disabled`/native disabled props), reduced emphasis, and no tap action
 +  - **Don't:** Controls that look tappable but do nothing
  
--# Markdown - best for documentation
--python3 {{SCRIPT_PATH}} "fintech crypto" --design-system -f markdown
--```
+----
 +- **Rule:** Touch target minimum
 +  - **Do:** Keep tap areas >=44x44pt (iOS) or >=48x48dp (Android), expand hit area when icon is smaller
 +  - **Don't:** Tiny tap targets or icon-only hit areas without padding
  
-----
+-## Tips for Better Results
 +- **Rule:** Gesture conflict prevention
 +  - **Do:** Keep one primary gesture per region and avoid nested tap/drag conflicts
 +  - **Don't:** Overlapping gestures causing accidental actions
  
--## Tips for Better Results
+-### Query Strategy
 +- **Rule:** Semantic native controls
 +  - **Do:** Prefer native interactive primitives (`Button`, `Pressable`, platform equivalents) with proper accessibility roles
 +  - **Don't:** Generic containers used as primary controls without semantics
  
--### Query Strategy
--
 -- Keep one dominant intent and 2–5 meaningful terms per query: `"keyboard focus modal"`, not a full audit checklist
 -- Retry once with a narrower phrase or explicit domain/stack; do not cycle through unrelated keywords
 -- Use `--design-system` for a new project/page; use `--domain` for a focused concern
@@ -543,9 +573,12 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  
 -These are frequently overlooked issues that make UI look unprofessional:
 -Scope notice: The rules below are for App UI (iOS/Android/React Native/Flutter), not desktop-web interaction patterns.
--
--### Icons & Visual Elements
 +### Layout & Spacing
+ 
+-### Icons & Visual Elements
++- **Rule:** Safe-area compliance
++  - **Do:** Respect top/bottom safe areas for all fixed headers, tab bars, and CTA bars
++  - **Don't:** Placing fixed UI under notch, status bar, or gesture area
  
 -- 默认图标库使用 **Phosphor (`@phosphor-icons/react`)**。`data/icons.csv` 中列出的只是常用推荐图标，不是完整集合。
 -- 当推荐表中找不到合适的图标时：
@@ -565,18 +598,18 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
 -| **Touch Target Minimum** | Use at least 44pt on iOS and 48dp on Android; expand the hit area when the visual icon is smaller. | Small icons without expanded tap area, or one unit reused across platforms. | Matches platform-specific target guidance. |
 -| **Icon Alignment** | Align icons to text baseline and maintain consistent padding. | Misaligned icons or inconsistent spacing around them. | Prevents subtle visual imbalance that reduces perceived quality. |
 -| **Icon Contrast** | Meaningful icons and control boundaries need at least 3:1 against adjacent colors; decorative icons must not carry information. | Low-contrast icons that carry meaning or state. | Applies the non-text contrast role instead of a text-size rule. |
-+- **Rule:** Safe-area compliance
-+  - **Do:** Respect top/bottom safe areas for all fixed headers, tab bars, and CTA bars
-+  - **Don't:** Placing fixed UI under notch, status bar, or gesture area
- 
 +- **Rule:** System bar clearance
 +  - **Do:** Add spacing for status/navigation bars and gesture home indicator
 +  - **Don't:** Let tappable content collide with OS chrome
  
--### Interaction (App)
 +- **Rule:** Consistent content width
 +  - **Do:** Keep predictable content width per device class (phone/tablet)
 +  - **Don't:** Mixing arbitrary widths between screens
+ 
+-### Interaction (App)
++- **Rule:** 8dp spacing rhythm
++  - **Do:** Use a consistent 4/8dp spacing system for padding/gaps/section spacing
++  - **Don't:** Random spacing increments with no rhythm
  
 -| Rule | Do | Don't |
 -|------|----|----- |
@@ -587,15 +620,12 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
 -| **Touch target minimum** | Keep tap areas >=44x44pt (iOS) or >=48x48dp (Android), expand hit area when icon is smaller | Tiny tap targets or icon-only hit areas without padding |
 -| **Gesture conflict prevention** | Keep one primary gesture per region and avoid nested tap/drag conflicts | Overlapping gestures causing accidental actions |
 -| **Semantic native controls** | Prefer native interactive primitives (`Button`, `Pressable`, platform equivalents) with proper accessibility roles | Generic containers used as primary controls without semantics |
-+- **Rule:** 8dp spacing rhythm
-+  - **Do:** Use a consistent 4/8dp spacing system for padding/gaps/section spacing
-+  - **Don't:** Random spacing increments with no rhythm
- 
--### Light/Dark Mode Contrast
 +- **Rule:** Readable text measure
 +  - **Do:** Keep long-form text readable on large devices (avoid edge-to-edge paragraphs on tablets)
 +  - **Don't:** Full-width long text that hurts readability
  
+-### Light/Dark Mode Contrast
+-
 -| Rule | Do | Don't |
 -|------|----|----- |
 -| **Surface readability (light)** | Keep cards/surfaces clearly separated from background with sufficient opacity/elevation | Overly transparent surfaces that blur hierarchy |
@@ -630,7 +660,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  
  ---
  
-@@ -388,6 +167,7 @@ Before delivering UI code, verify these items:
+@@ -418,6 +167,7 @@ Before delivering UI code, verify these items:
  Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  
  ### Visual Quality
@@ -638,7 +668,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  - [ ] No emojis used as icons (use SVG instead)
  - [ ] All icons come from a consistent icon family and style
  - [ ] Official brand assets are used with correct proportions and clear space
-@@ -395,6 +175,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
+@@ -425,6 +175,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  - [ ] Semantic theme tokens are used consistently (no ad-hoc per-screen hardcoded colors)
  
  ### Interaction
@@ -646,7 +676,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  - [ ] All tappable elements provide clear pressed feedback (ripple/opacity/elevation)
  - [ ] Touch targets meet minimum size (>=44x44pt iOS, >=48x48dp Android)
  - [ ] Micro-interaction timing uses shared, platform-appropriate tokens and remains responsive in context
-@@ -403,6 +184,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
+@@ -433,6 +184,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  - [ ] Gesture regions avoid nested/conflicting interactions (tap/drag/back-swipe conflicts)
  
  ### Light/Dark Mode
@@ -654,7 +684,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  - [ ] Primary text contrast >=4.5:1 in both light and dark mode
  - [ ] Normal primary and secondary text contrast >=4.5:1 in both light and dark mode
  - [ ] Dividers/borders and interaction states are distinguishable in both modes
-@@ -410,6 +192,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
+@@ -440,6 +192,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  - [ ] Both themes are tested before delivery (not inferred from a single theme)
  
  ### Layout
@@ -662,7 +692,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  - [ ] Safe areas are respected for headers, tab bars, and bottom CTA bars
  - [ ] Scroll content is not hidden behind fixed/sticky bars
  - [ ] Verified on small phone, large phone, and tablet (portrait + landscape)
-@@ -418,6 +201,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
+@@ -448,6 +201,7 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  - [ ] Long-form text measure remains readable on larger devices (no edge-to-edge paragraphs)
  
  ### Accessibility
@@ -670,7 +700,7 @@ index f8770e1d3c865d233d5c331e0872331a25de20f6..27bda682f6b7157d941e5917f074c032
  - [ ] Decorative icons beside visible text are hidden from the accessibility tree (`aria-hidden="true"` on web or the native equivalent)
  - [ ] Meaningful images/icons without equivalent visible text have a text alternative
  - [ ] Icon controls have an accessible name and announce applicable selected/pressed/expanded state
-@@ -430,3 +214,5 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
+@@ -460,3 +214,5 @@ Scope notice: This checklist is for App UI (iOS/Android/React Native/Flutter).
  - [ ] Auto-rotating content has pause/stop controls and stops on focus or reduced motion
  - [ ] Failed forms retain inline field errors; multi-error forms also focus a linked error summary after submit
  - [ ] Accessibility traits/roles/states (selected, disabled, expanded) are announced correctly

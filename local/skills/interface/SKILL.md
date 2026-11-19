@@ -151,6 +151,10 @@ This also creates:
 
 If Master already exists, a new page file is created without changing Master. Existing Master and page files are skipped by default. Read an existing `MASTER.md` before deciding whether `--force` is justified; without explicit user authorization, keep existing files unchanged.
 
+**Preview:** When the user requests a generated preview, add `--preview` to `--design-system`. With authorized `--persist`, it writes `preview.html` beside `MASTER.md`; otherwise pass the requested `--output-dir` or let the command print its temporary output path. Existing previews are preserved unless `--force` is explicitly authorized.
+
+**Design tokens:** Add `--tokens dtcg` for W3C Design Tokens Community Group JSON, or `--tokens css` for CSS custom properties. Both require `--design-system` and print the resolved colors, fonts, and semantic tokens. With authorized `--persist`, they also write `tokens.json` beside `MASTER.md`, plus `tokens.css` for CSS output. Page overrides do not produce page-specific tokens.
+
 **How hierarchical retrieval works:**
 
 1. Read `design-system/<project-slug>/MASTER.md`
