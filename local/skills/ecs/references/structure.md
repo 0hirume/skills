@@ -8,7 +8,7 @@ Code is grouped by side first, because Roblox services decide what replicates, t
 src/
 ├── shared/
 │   ├── world.luau            creates the world; the only world in the process
-│   ├── features.luau         the one ordered feature list
+│   ├── scheduler.luau        creates the scheduler; the only scheduler in the process
 │   ├── library/              game-specific libraries that are not packages yet
 │   └── <feature>/
 │       ├── components.luau   shared ids, traits, audiences
@@ -50,17 +50,14 @@ src/
 Only what the toolchain or the process forces is global:
 
 - `shared/world.luau` creates the world. Packages never own a world; they receive it as a parameter.
-- `shared/features.luau` lists features in order. The entry scripts walk it to register systems and sections and to mount views. There is no second registry.
+- `shared/scheduler.luau` creates the scheduler with its plugins and hooks, so systems can read their delta from it.
 - The networking layer's message definitions and the module generated from them.
 
 ## Libraries
 
-- Libraries live outside the feature list: packages first, then `shared/library/` for game-specific libraries not yet extracted.
-- Libraries never import features. The interface shell never imports features: the client entry script mounts each feature's views into the shell's slots.
+- Libraries live apart from features: packages first, then `shared/library/` for game-specific libraries not yet extracted.
+- Libraries never import features. The interface shell never imports features: the client entry script passes each feature's views to the shell.
 
 ## Entry scripts
 
-1. Require `shared/world.luau`.
-2. Create the scheduler and install the package hooks: profiler labels, event removal, and retirement.
-3. Walk `shared/features.luau`: register each feature's systems, and on the server its sections; on the client, mount its views into the shell. Requiring a feature's systems requires the components they use, which declares them.
-4. Start the scheduler.
+Each entry script requires its side's features in run order and adds their systems; on the server it also registers sections, and on the client it passes each feature's views to the shell's mount. Strict type checking rejects requiring a module chosen at runtime, so the list is written out in each entry script, never walked from data. Requiring a feature's systems requires the components they use, which declares them. Then the entry script starts the scheduler.

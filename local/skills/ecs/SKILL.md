@@ -51,7 +51,7 @@ If a project lacks one of these, raise it before designing features on top of it
 
 - [Design template](skill://ecs/references/design.md): the one-page feature design and the seven interruption columns.
 - [Architecture](skill://ecs/references/architecture.md): world, declarations, scheduler phases, polled inputs, replication, persistence, intents, and event components.
-- [Structure](skill://ecs/references/structure.md): side roots, feature folders, concept files, the one feature list, and entry scripts.
+- [Structure](skill://ecs/references/structure.md): side roots, feature folders, concept files, global files, and entry scripts.
 - [Patterns](skill://ecs/references/patterns.md): where state lives, `DontFragment` and inheritance, relationships, state machines, work queues, event components, time, spatial indexes, queries, signals, and optional patterns for cross-feature state.
 - [Types](skill://ecs/references/types.md): jecs typing for declarations, traits, pairs, queries, signals, and hooks.
 - [Networking](skill://ecs/references/network.md): polling, authority, intents, replication, replicated events, prediction, and physics ownership.

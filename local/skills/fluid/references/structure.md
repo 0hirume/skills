@@ -20,11 +20,11 @@ The [ecs skill's structure](skill://ecs/references/structure.md) sets the side r
 ## Shell
 
 - The shell (`client/shell/`) owns screens, slots, shared widgets, the style sheets, and the scaler.
-- The shell never imports features. The client entry script walks the feature list and mounts each feature's views into the shell's slots.
+- The shell never imports features. The client entry script requires each feature's views and passes them to the shell's mount.
 - Feature views build from the shell's widgets and the design system's atoms.
 
 ## Stories
 
 - Each view or panel worth previewing on its own has a UI Labs story beside it, with controls for every state it can be in: empty, loading, full, refused, and each device.
 - A story passes plain sources as reader props, and callbacks that write those sources or print, and drives the sources from its controls. It needs no world and no network.
-- One screen story in `client/shell/stories/` previews the views together in the shell, with controls for the screen size and the device.
+- One design-system story in `client/shell/stories/` previews the atoms in every tone, with controls for their states.

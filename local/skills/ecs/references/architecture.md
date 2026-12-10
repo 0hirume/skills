@@ -9,7 +9,7 @@ Build the framework before any feature, in the order below. Features plug into t
 - Name every id `<feature>.<Name>` with `jecs.Name`. Names are unique: replecs matches shared ids between server and client by sorted name, so require order never has to agree between sides.
 - Traits go on the id at declaration: `Exclusive`, `DontFragment`, `IsA`, cleanup policies, and the replication audience. They must be in place before the id is first used.
 - Watch the component id budget. jecs reserves a fixed range for components (`HI_COMPONENT_ID`, 256 by default); tags and relationships declared as tags do not use it.
-- A feature exposes its ids in `components.luau`, its systems in run order in `init.luau`, and its saved sections. Ids exist as soon as their module is first required, so systems require the components they use. The entry scripts walk the one feature list to register systems and sections and to mount views.
+- A feature exposes its ids in `components.luau`, its systems in run order in `init.luau`, and its saved sections. Ids exist as soon as their module is first required, so systems require the components they use. Each entry script requires its side's features in order to register systems and sections and to mount views.
 - World-wide state is a singleton: the value lives on the component itself (`world:set(Component, Component, value)`). Never create a holder entity found by querying.
 
 ## 2. Scheduler

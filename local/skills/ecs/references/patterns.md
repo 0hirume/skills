@@ -90,8 +90,8 @@ A cached query over a missing component is a work queue: `world:query(Item):with
 
 ## Queries
 
-- A query a system runs every frame is cached once when the system starts.
-- Uncached queries are for lookups inside functions.
+- A query a system runs every frame is cached once when the system starts, unless it leads with a `DontFragment` term: jecs cannot cache a query whose terms are all `DontFragment`, and caching one with a fragmenting term iterates archetypes instead of the pool. Event readers and other pool-leading queries stay uncached.
+- Other uncached queries are for lookups inside functions.
 - Iterate queries directly: `for entity, a, b in query do`.
 - Systems that run every frame create no tables or closures per entity. Reuse scratch tables and build records in one literal.
 - Only a system the profiler shows as hot iterates archetype columns directly.
