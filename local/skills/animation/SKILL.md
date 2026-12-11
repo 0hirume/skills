@@ -9,6 +9,19 @@ The twelve principles from Thomas and Johnston's _The Illusion of Life_. Each pr
 
 A 3D rigid rig is a rig of rigid parts on joints, such as Roblox R6. Its parts never deform, so a principle that 2D expresses by changing the drawing is expressed in 3D through pose, spacing, timing, the camera, and effects. Never port a 2D technique to a rigid rig.
 
+For Roblox R6 keyframe data, read `references/r6.md`.
+
+Animate by posing the rig. Pose it for each key pose, look at the pose on the rig, and adjust it until it reads; the clip is those poses. Add a breakdown pose only where the motion between two keys reads wrong.
+
+Apply every principle to every clip and run its check before delivering. Treat a review note as a symptom of a principle and fix that principle everywhere it applies.
+
+## Posing rigid rigs
+
+- Write each part's rotation about the character's own axes, pitch first, then yaw about the vertical, then roll. Yawing after pitching turns a leaning torso; the other order tips it sideways. Write moves along the same axes.
+- Convert to a joint's frame by conjugating with the joint's rest rotation `J`: rotation `J⁻¹ · R · J`, move `J⁻¹ · m`.
+- Mirror a pose by reflecting it across the character's side-to-side axis and swapping left and right.
+- When one block stands for a two-segment limb, it reads as the forearm or the shin, with the upper arm or thigh implied. Place it with rotation and move together where the joint can move. A block that only swings from its joint reads as a stiff whole limb, which suits few motions.
+
 ## Squash and stretch
 
 - Meaning: shapes compress on impact and elongate with speed, keeping their volume, which shows weight and flexibility.
