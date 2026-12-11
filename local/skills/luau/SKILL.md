@@ -31,6 +31,8 @@ description: Luau mutability, conditional bindings, typing, standard library, na
 - Closed sets are literal unions. Derive them from the table that defines them with `keyof<typeof(table)>`, or write the union when no table exists. Free text, instance names, generated ids, and user input stay `string`.
 - Narrow a string to a closed set with a lookup that returns `nil` for unknown keys, then handle the `nil`. Never ascribe a string into a closed set.
 - Handle optional values where they appear, with a conditional binding or an early return, instead of ascribing them away.
+- Never iterate a union of table types. The solver types every loop variable as `*error-type*` and reports nothing ([luau-lang/luau#3080](https://github.com/luau-lang/luau/issues/3080)). Unions come from defaults (`value or {}`, `if value then value else {}`) and from combining typed tables (`first or second`). Bind the expression to a `const` annotated with one table type that covers both sides, and iterate that binding; never inline such an expression in a `for` header. Scalar and non-table defaults (`or 0`, `or ""`, `or ring.create(...)`) need no annotation.
+- Annotate a loop variable (`for player: Player, packet in ...`) when the iterator comes from a package that returns `any`.
 - Use `any` only at a boundary that cannot be typed, and narrow it immediately. Prefer `unknown` when the value must be inspected before use.
 - Mark records `read` when other code shares them, and replace them with new values instead of mutating them.
 
