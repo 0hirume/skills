@@ -1,1 +1,1 @@
-exclude = ["prepared", "upstream"]
+exclude = ["upstream"]

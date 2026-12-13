@@ -1,0 +1,1 @@
+../../upstream/impeccable/plugin/agents/impeccable-asset-producer.md

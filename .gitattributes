@@ -1,0 +1,4 @@
+agent/skills/* symlink=dir
+agent/skills/interface/data symlink=dir
+agent/skills/interface/scripts symlink=dir
+agent/skills/rust/references/* symlink=dir
