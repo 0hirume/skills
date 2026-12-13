@@ -1,0 +1,35 @@
+providers:
+  openai-codex:
+    modelOverrides:
+      gpt-6.1-terra:
+        compactionModel: openai-codex/gpt-6-luna
+      gpt-6-sol:
+        compactionModel: openai-codex/gpt-6-luna
+      gpt-6.1-sol:
+        compactionModel: openai-codex/gpt-6-luna
+      gpt-6.2-sol:
+        compactionModel: openai-codex/gpt-6-luna
+      gpt-6-astra:
+        compactionModel: openai-codex/gpt-6-luna
+      gpt-6.2-astra:
+        compactionModel: openai-codex/gpt-6-luna
+
+  strata:
+    baseUrl: http://127.0.0.1:8080/v1
+    api: openai-completions
+    apiKey: STRATA_API_KEY
+    compat:
+      supportsDeveloperRole: false
+    models:
+      - id: qwen3.8-flash-next-coder-iq1_m
+        name: Qwen3.8-Flash-Next Coder IQ1_M
+        compactionModel: openai-codex/gpt-6-luna
+        reasoning: true
+        input: [text]
+        contextWindow: 131072
+        maxTokens: 32768
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high]
+          defaultLevel: medium
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }

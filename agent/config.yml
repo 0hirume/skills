@@ -1,0 +1,120 @@
+providers:
+  tinyModelDevice: gpu
+modelRoles:
+  default: openai-codex/gpt-6.2-sol
+  task: openai-codex/gpt-6.2-sol
+  web: openai-codex/gpt-6-luna
+  judge: typesafe/jev-latest
+task:
+  maxConcurrency: 8
+  maxRecursionDepth: 0
+  isolation:
+    enabled: true
+  disabledAgents:
+    - scout
+    - reviewer
+    - security-reviewer
+    - sonic
+compaction:
+  methodOrder:
+    - soft
+    - remote
+  handoffSaveToDisk: false
+symbolPreset: nerd
+composer:
+  shape: field
+  tokenRate: true
+theme:
+  dark: graphite
+setupVersion: 3
+statusLine:
+  preset: custom
+  separator: none
+  contextLine: annotated
+  compactThinkingLevel: false
+  leftSegments:
+    - hostname
+    - model
+    - mode
+    - path
+    - git
+    - pr
+    - subagents
+  rightSegments:
+    - status
+    - usage
+    - token_in
+    - token_out
+    - cost
+    - context_pct
+  showHookStatus: false
+terminal:
+  showProgress: true
+tui:
+  reactions: false
+  codexResetFireworks: true
+  resizeScrollback: append
+  renderMermaid: false
+  renderSvg: false
+  renderEmbeds: false
+  autoGraph: "off"
+browser:
+  enabled: false
+display:
+  showTokenUsage: true
+  showTurnTime: true
+  cacheMissMarker: true
+proseOnlyThinking: false
+textVerbosity: low
+personality: none
+includeModelInPrompt: false
+skillful: false
+skills:
+  manualSkills:
+    - principle-*
+    - in-your-own-words
+    - no-comments
+    - benchmark-checklist
+    - show-me-your-work
+    - figure-it-out
+    - ketchup
+steeringMode: all
+error:
+  notify: "on"
+recap:
+  enabled: false
+magicKeywords:
+  enabled: false
+update:
+  channel: canary
+  auto: false
+memory:
+  backend: "off"
+bashInterceptor:
+  enabled: true
+astGrep:
+  enabled: true
+github:
+  enabled: true
+secrets:
+  enabled: on
+todo:
+  reminders: false
+dev:
+  autoqaConsent: granted
+retry:
+  fallbackChains:
+    web:
+      - openai-codex/gpt-6-luna
+    judge:
+      - "@tiny"
+      - "@smol"
+      - "@default"
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+ask:
+  enabled: false
+generate_image:
+  enabled: true
+hideThinkingBlock: true
