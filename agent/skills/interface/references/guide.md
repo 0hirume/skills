@@ -1,1 +1,0 @@
-../../../../upstream/interface/src/ui-ux-pro-max/templates/base/quick-reference.md

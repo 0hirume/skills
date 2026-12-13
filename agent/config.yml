@@ -78,6 +78,14 @@ skills:
     - show-me-your-work
     - figure-it-out
     - ketchup
+    - architect
+    - arena
+    - interrogate
+    - swarm
+    - tdd
+    - technical-writing
+    - typescript-best-practices
+    - why
 steeringMode: all
 error:
   notify: "on"
